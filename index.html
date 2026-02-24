@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación: Malentendidos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #7c3aed;
+            --primary-dark: #5b21b6;
+            --bg: #f8fafc;
+            --text: #1e293b;
+            --text-light: #475569;
+            --accent: #f5f3ff;
+        }
+
+        * { box-sizing: border-box; }
+        
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            background: #0f172a;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Contenedor de Diapositivas */
+        .deck {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide {
+            display: none;
+            width: 1280px;
+            height: 720px;
+            background: white;
+            padding: 60px 80px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            flex-direction: column;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .slide.active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Estilos de Contenido */
+        h1 { font-family: 'Poppins', sans-serif; font-size: 85px; color: var(--primary); margin: 0; }
+        .slide-title { 
+            font-family: 'Poppins', sans-serif; font-size: 48px; margin-bottom: 40px; 
+            border-left: 10px solid var(--primary); padding-left: 25px; 
+        }
+        p, li { font-size: 24px; color: var(--text-light); line-height: 1.6; }
+        
+        .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; flex-grow: 1; }
+        
+        .visual-box { 
+            background: var(--accent); 
+            border-radius: 24px; 
+            height: 100%; 
+            min-height: 400px;
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            justify-content: center; 
+            border: 2px dashed #ddd6fe;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .visual-box i {
+            font-size: 150px;
+            color: var(--primary);
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+
+        .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .card { background: var(--accent); border: 1px solid #ddd6fe; border-radius: 15px; padding: 25px; transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .card h3 { color: var(--primary); margin-top: 0; display: flex; align-items: center; gap: 10px; }
+
+        .highlight { background: var(--accent); padding: 20px; border-radius: 10px; border-left: 5px solid var(--primary); font-weight: 600; color: var(--primary-dark); }
+
+        /* Controles */
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+        .btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+        .btn:hover { background: var(--primary); border-color: var(--primary); }
+
+        /* Estilos de Impresión */
+        @media print {
+            body { background: white; overflow: visible; }
+            .deck { display: block; height: auto; }
+            .slide { 
+                display: flex !important; 
+                page-break-after: always; 
+                position: relative; 
+                width: 100%; 
+                height: 100vh;
+                box-shadow: none;
+                border: 1px solid #eee;
+            }
+            .controls { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="deck">
+    <!-- DIAPOSITIVA 1: Portada -->
+    <div class="slide active" id="s1">
+        <div style="margin: auto; text-align: center;">
+            <i class="fa-solid fa-comments" style="font-size: 100px; color: var(--primary); margin-bottom: 30px;"></i>
+            <h1>Malentendidos</h1>
+            <p style="font-size: 32px; color: var(--primary-dark); font-weight: 600;">¿Por qué se generan y qué estrategias usar para evitarlos?</p>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 2: ¿Qué son? -->
+    <div class="slide" id="s2">
+        <h2 class="slide-title">¿Qué son los malentendidos?</h2>
+        <div class="two-column">
+            <div>
+                <ul>
+                    <li>Son errores en la interpretación de un mensaje.</li>
+                    <li>Ocurren cuando lo que una persona dice no es entendido como ella quería.</li>
+                    <li>No siempre hay mala intención, muchas veces es falta de claridad.</li>
+                </ul>
+                <div class="highlight" style="margin-top: 30px;">
+                    <i class="fa-solid fa-lightbulb"></i> Idea clave: No es solo hablar, es asegurarse de que el otro entienda.
+                </div>
+            </div>
+            <div class="visual-box">
+                <i class="fa-solid fa-shuffle"></i>
+                <p style="font-weight: 600;">Interrupción del mensaje</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 3: ¿Por qué se generan? -->
+    <div class="slide" id="s3">
+        <h2 class="slide-title">¿Por qué se generan?</h2>
+        <div class="card-grid">
+            <div class="card">
+                <h3><i class="fa-solid fa-eye-slash"></i> Falta de claridad</h3>
+                <p>Mensajes confusos o explicaciones que dejan dudas al receptor.</p>
+            </div>
+            <div class="card">
+                <h3><i class="fa-solid fa-face-angry"></i> Emociones</h3>
+                <p>El enojo, el estrés o el orgullo nublan nuestra capacidad de escuchar.</p>
+            </div>
+            <div class="card">
+                <h3><i class="fa-solid fa-brain"></i> Suposiciones</h3>
+                <p>Creer que ya sabemos qué piensa el otro sin preguntar primero.</p>
+            </div>
+            <div class="card">
+                <h3><i class="fa-solid fa-earth-americas"></i> Diferencias</h3>
+                <p>Diferencias culturales, de edad o formas distintas de usar el humor.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 4: Interpretación -->
+    <div class="slide" id="s4">
+        <h2 class="slide-title">El papel de la interpretación</h2>
+        <div class="two-column">
+            <div class="visual-box">
+                <div style="font-size: 120px; font-weight: 900; color: var(--primary);">6 | 9</div>
+                <p style="font-weight: 600; margin-top: 20px;">Depende de dónde mires</p>
+            </div>
+            <div>
+                <p><strong>PUNTO IMPORTANTE:</strong></p>
+                <ul>
+                    <li>Cada persona interpreta según sus propias experiencias.</li>
+                    <li>Nuestra mente completa la información que falta automáticamente.</li>
+                </ul>
+                <div class="highlight" style="background: #eff6ff; border-color: #3b82f6; color: #1e40af;">
+                    <i class="fa-solid fa-circle-info"></i> A veces el problema no es el mensaje, sino el "filtro" del que escucha.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 5: Consecuencias -->
+    <div class="slide" id="s5">
+        <h2 class="slide-title">Consecuencias</h2>
+        <div class="card-grid" style="grid-template-columns: repeat(2, 1fr); margin: auto; width: 90%; gap: 30px;">
+            <div style="text-align: center; background: #fff1f2; padding: 30px; border-radius: 20px;">
+                <i class="fa-solid fa-user-slash" style="font-size: 60px; color: #ef4444; margin-bottom: 15px;"></i>
+                <p style="font-weight: 600;">Conflictos personales</p>
+            </div>
+            <div style="text-align: center; background: #fffbeb; padding: 30px; border-radius: 20px;">
+                <i class="fa-solid fa-house-crack" style="font-size: 60px; color: #f59e0b; margin-bottom: 15px;"></i>
+                <p style="font-weight: 600;">Discusiones familiares</p>
+            </div>
+            <div style="text-align: center; background: #f0f9ff; padding: 30px; border-radius: 20px;">
+                <i class="fa-solid fa-briefcase-clock" style="font-size: 60px; color: #0ea5e9; margin-bottom: 15px;"></i>
+                <p style="font-weight: 600;">Problemas laborales/escolares</p>
+            </div>
+            <div style="text-align: center; background: #fdf2f8; padding: 30px; border-radius: 20px;">
+                <i class="fa-solid fa-heart-crack" style="font-size: 60px; color: #ec4899; margin-bottom: 15px;"></i>
+                <p style="font-weight: 600;">Pérdida de confianza</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 6: Estrategias -->
+    <div class="slide" id="s6">
+        <h2 class="slide-title">Estrategias para evitarlos</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 20px;">
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <p><i class="fa-solid fa-ear-listen" style="color: #10b981;"></i> <strong>Escucha activa:</strong> Poner atención total.</p>
+                <p><i class="fa-solid fa-comment-dots" style="color: #10b981;"></i> <strong>Confirmar:</strong> "¿Lo que quieres decir es...?"</p>
+                <p><i class="fa-solid fa-bullseye" style="color: #10b981;"></i> <strong>Ser específico:</strong> No dejar nada al azar.</p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <p><i class="fa-solid fa-hand" style="color: #10b981;"></i> <strong>Control emocional:</strong> Respirar antes de hablar.</p>
+                <p><i class="fa-solid fa-people-arrows" style="color: #10b981;"></i> <strong>Empatía:</strong> Ponerse en los zapatos del otro.</p>
+            </div>
+        </div>
+        <div class="visual-box" style="min-height: 150px; margin-top: 40px; flex-direction: row; gap: 30px;">
+             <i class="fa-solid fa-shield-halved" style="font-size: 60px; margin: 0;"></i>
+             <p style="font-size: 28px; font-weight: 600; margin: 0;">La comunicación clara es tu mejor defensa.</p>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 7: Ejemplo -->
+    <div class="slide" id="s7">
+        <h2 class="slide-title">Ejemplo práctico</h2>
+        <div class="two-column">
+             <div style="background: #f8fafc; padding: 40px; border-radius: 20px; border: 2px solid #e2e8f0; height: 100%; display: flex; flex-direction: column; justify-content: center;">
+                <div style="margin-bottom: 30px;">
+                    <p style="color: #ef4444; font-weight: 700; margin-bottom: 5px;"><i class="fa-solid fa-xmark"></i> Mensaje ambiguo:</p>
+                    <p style="font-size: 32px; background: white; padding: 15px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">"Hazlo luego."</p>
+                </div>
+                <div>
+                    <p style="color: #10b981; font-weight: 700; margin-bottom: 5px;"><i class="fa-solid fa-check"></i> Mensaje claro:</p>
+                    <p style="font-size: 32px; background: white; padding: 15px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">"Hazlo hoy antes de las 5 p.m."</p>
+                </div>
+            </div>
+            <div class="visual-box">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <p style="font-weight: 600; padding: 0 20px; text-align: center;">La precisión ahorra tiempo y evita discusiones.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 8: Conclusión -->
+    <div class="slide" id="s8" style="background: var(--primary); color: white;">
+        <div style="margin: auto; text-align: center;">
+            <h1 style="color: white; margin-bottom: 20px;">Conclusión</h1>
+            <p style="color: rgba(255,255,255,0.9); font-size: 30px; margin-bottom: 50px; max-width: 900px;">
+                Los malentendidos se resuelven con <strong>voluntad</strong>, <strong>claridad</strong> y sobre todo, con <strong>escucha</strong>.
+            </p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <span style="background: rgba(255,255,255,0.2); padding: 15px 30px; border-radius: 50px; font-weight: 600;">Comunicar</span>
+                <span style="background: rgba(255,255,255,0.2); padding: 15px 30px; border-radius: 50px; font-weight: 600;">Validar</span>
+                <span style="background: rgba(255,255,255,0.2); padding: 15px 30px; border-radius: 50px; font-weight: 600;">Escuchar</span>
+            </div>
+            <h2 style="color: white; margin-top: 60px; font-size: 45px;">¡Muchas Gracias!</h2>
+        </div>
+    </div>
+</div>
+
+<div class="controls">
+    <button class="btn" onclick="changeSlide(-1)"><i class="fa-solid fa-arrow-left"></i> Anterior</button>
+    <button class="btn" onclick="changeSlide(1)">Siguiente <i class="fa-solid fa-arrow-right"></i></button>
+</div>
+
+<script>
+    let currentSlide = 1;
+    const totalSlides = 8;
+
+    function changeSlide(dir) {
+        document.getElementById(`s${currentSlide}`).classList.remove('active');
+        currentSlide += dir;
+        if (currentSlide > totalSlides) currentSlide = 1;
+        if (currentSlide < 1) currentSlide = totalSlides;
+        document.getElementById(`s${currentSlide}`).classList.add('active');
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') changeSlide(1);
+        if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+</script>
+
+</body>
+</html>
